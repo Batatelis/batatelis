@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batatelis - Peça a sua batata recheada!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar for a better look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d1a47;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'batatelis-purple': '#4c1d95',
+                        'batatelis-purple-dark': '#2d1a47',
+                        'batatelis-pink': '#d946ef',
+                        'batatelis-yellow': '#facc15',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-batatelis-purple-dark text-white antialiased">
+
+    <!-- Header -->
+    <header class="bg-batatelis-purple-dark sticky top-0 z-30 shadow-lg shadow-black/20">
+        <div class="container mx-auto px-4 py-4 flex justify-center items-center">
+            <h1 class="text-4xl font-black text-batatelis-yellow tracking-wider text-shadow">BATATELIS</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold mb-2 text-shadow">Sabor que te pega! 🥔✨</h2>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto">Cansado do mesmo de sempre? Monte sua batata, adicione ao carrinho e peça quantos itens quiser!</p>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Menu/Options Column -->
+            <div class="lg:col-span-2">
+                <h3 class="text-3xl font-bold mb-6 border-b-4 border-batatelis-yellow pb-2">Monte seu item</h3>
+
+                <div id="menu-container" class="space-y-8">
+                    <!-- Menu items will be injected here by JavaScript -->
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button id="add-to-cart-btn" class="bg-batatelis-pink hover:bg-fuchsia-600 text-white font-bold py-3 px-8 rounded-lg text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Summary Column -->
+            <div class="lg:col-span-1">
+                <div class="bg-batatelis-purple rounded-xl p-6 sticky top-24 shadow-2xl shadow-black/30">
+                    <h3 class="text-2xl font-bold mb-4 text-center text-batatelis-yellow">Seu Carrinho</h3>
+                    
+                    <div id="cart-summary" class="min-h-[150px] space-y-4 mb-4 max-h-[40vh] overflow-y-auto">
+                        <p class="text-gray-400 text-center italic">Seu carrinho está vazio.</p>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-batatelis-yellow/50 pt-4">
+                        <div class="flex justify-between items-center text-2xl font-bold">
+                            <span>Total:</span>
+                            <span id="total-price">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div id="checkout-section" class="mt-6 hidden">
+                        <h4 class="text-xl font-semibold mb-3 text-center">Quase lá!</h4>
+                        
+                        <div class="space-y-4">
+                            <input type="text" id="customer-name" placeholder="Seu nome" class="w-full bg-white/10 p-3 rounded-lg border border-transparent focus:border-batatelis-pink focus:ring-batatelis-pink focus:outline-none transition">
+                            <input type="text" id="customer-address" placeholder="Endereço completo (Rua, N°, Bairro)" class="w-full bg-white/10 p-3 rounded-lg border border-transparent focus:border-batatelis-pink focus:ring-batatelis-pink focus:outline-none transition">
+                             <input type="text" id="customer-reference" placeholder="Complemento / Ponto de referência" class="w-full bg-white/10 p-3 rounded-lg border border-transparent focus:border-batatelis-pink focus:ring-batatelis-pink focus:outline-none transition">
+
+                            <div>
+                                <h5 class="font-semibold mb-2 text-center">Forma de Pagamento</h5>
+                                <div class="grid grid-cols-3 gap-2 text-center text-sm">
+                                    <label class="bg-white/10 p-3 rounded-lg cursor-pointer has-[:checked]:bg-batatelis-pink has-[:checked]:font-bold transition">
+                                        <input type="radio" name="payment" value="Pix" class="sr-only"> Pix
+                                    </label>
+                                    <label class="bg-white/10 p-3 rounded-lg cursor-pointer has-[:checked]:bg-batatelis-pink has-[:checked]:font-bold transition">
+                                        <input type="radio" name="payment" value="Cartão" class="sr-only"> Cartão
+                                    </label>
+                                    <label class="bg-white/10 p-3 rounded-lg cursor-pointer has-[:checked]:bg-batatelis-pink has-[:checked]:font-bold transition">
+                                        <input type="radio" name="payment" value="Dinheiro" class="sr-only"> Dinheiro
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="send-order-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 mt-6 rounded-lg text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                            Finalizar no WhatsApp
+                        </button>
+                    </div>
+
+                    <!-- Custom Message Box -->
+                    <div id="message-box" class="hidden mt-4 p-3 bg-red-500/80 text-white text-center rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/20 mt-12 py-6 text-center text-gray-400">
+        <p>&copy; 2024 Batatelis. Todos os direitos reservados.</p>
+        <p class="text-sm">Feito com 💜 para os amantes de batata!</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CONFIGURAÇÕES DA LOJA ---
+            const storePhoneNumber = '5511995651203'; // <-- IMPORTANTE: Coloque o WhatsApp da sua loja aqui
+            
+            // --- CARDÁPIO ---
+            const menu = {
+                special: {
+                    title: '⭐ Sabor do Fim de Semana',
+                    type: 'radio',
+                    // Para desativar, apenas deixe 'items' como um array vazio: items: []
+                    items: [
+                        { id: 'spec1', name: 'Batata de Costela (500g)', price: 35.00 },
+                        { id: 'spec2', name: 'Batata de Costela (200g)', price: 20.00 },
+                        { id: 'spec3', name: 'Batata de Carne Seca (500g)', price: 35.00 },
+                        { id: 'spec4', name: 'Batata de Carne Seca (200g)', price: 20.00 }
+                    ]
+                },
+                bases: {
+                    title: '1. Escolha o tamanho',
+                    type: 'radio',
+                    items: [
+                        { id: 'base1', name: 'Batata 500g', price: 25.00 },
+                        { id: 'base2', name: 'Batata 200g', price: 15.00 }
+                    ]
+                },
+                fillings: {
+                    title: '2. Recheios (Inclusos)',
+                    type: 'checkbox',
+                    limit: 1,
+                    items: [
+                        { id: 'fill1', name: 'Frango Cremoso', price: 0.00 },
+                        { id: 'fill2', name: 'Calabresa', price: 0.00 },
+                        { id: 'fill3', name: 'Carne Louca', price: 0.00 },
+                        { id: 'fill4', name: 'Strogonoff de Carne', price: 0.00 },
+                        { id: 'fill5', name: 'Strogonoff de Frango', price: 0.00 },
+                    ]
+                },
+                extras: {
+                    title: '3. Adicionais',
+                    type: 'checkbox',
+                    items: [
+                        { id: 'extra1', name: 'Catupiry Original', price: 4.00 },
+                        { id: 'extra2', name: 'Cream Cheese', price: 4.00 },
+                    ]
+                },
+                drinks: {
+                    title: '4. Bebidas',
+                    type: 'checkbox',
+                    items: [
+                        { id: 'drink1', name: 'Coca-Cola Lata', price: 5.00 },
+                        { id: 'drink2', name: 'Coca-Cola Zero Lata', price: 5.00 },
+                    ]
+                }
+            };
+
+            const menuContainer = document.getElementById('menu-container');
+            const cartSummary = document.getElementById('cart-summary');
+            const totalPriceEl = document.getElementById('total-price');
+            const checkoutSection = document.getElementById('checkout-section');
+            const sendOrderBtn = document.getElementById('send-order-btn');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const messageBox = document.getElementById('message-box');
+
+            let cart = [];
+
+            function renderMenu() {
+                menuContainer.innerHTML = '';
+                for (const categoryKey in menu) {
+                    const category = menu[categoryKey];
+                    if (category.items.length === 0) continue; // Pula categorias vazias (como o sabor especial)
+
+                    const section = document.createElement('section');
+                    section.innerHTML = `<h4 class="text-2xl font-bold mb-4 ${categoryKey === 'special' ? 'text-yellow-300' : 'text-batatelis-yellow'}">${category.title}</h4>`;
+                    
+                    const grid = document.createElement('div');
+                    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+                    category.items.forEach(item => {
+                        const itemPrice = item.price || 0;
+                        const itemHtml = `
+                            <label class="flex items-center bg-batatelis-purple p-4 rounded-lg cursor-pointer has-[:checked]:ring-2 has-[:checked]:ring-batatelis-pink transition-all duration-200">
+                                <input type="${category.type}" name="${categoryKey}" value="${item.id}" data-price="${itemPrice}" data-name="${item.name}" data-category="${categoryKey}" class="form-${category.type} h-5 w-5 rounded-md text-batatelis-pink bg-transparent border-gray-500 focus:ring-batatelis-pink focus:ring-offset-batatelis-purple">
+                                <span class="ml-4 flex-grow font-semibold">${item.name}</span>
+                                <span class="font-bold text-batatelis-yellow">R$ ${itemPrice.toFixed(2).replace('.', ',')}</span>
+                            </label>
+                        `;
+                        grid.innerHTML += itemHtml;
+                    });
+                    section.appendChild(grid);
+                    if (categoryKey === 'bases') {
+                        section.innerHTML += '<p class="text-sm text-gray-400 mt-2">Observação: Todos os tamanhos já incluem batata palha!</p>';
+                    }
+                    menuContainer.appendChild(section);
+                }
+            }
+
+            function addToCart() {
+                const selectedInputs = document.querySelectorAll('#menu-container input:checked');
+                if (selectedInputs.length === 0) {
+                    showMessage('Você precisa selecionar pelo menos um item.');
+                    return;
+                }
+                
+                const specialSelected = document.querySelector('input[name="special"]:checked');
+                const baseSelected = document.querySelector('input[name="bases"]:checked');
+                const fillingSelected = document.querySelector('input[name="fillings"]:checked');
+                const drinkOnlySelected = Array.from(selectedInputs).every(input => input.name === 'drinks');
+
+                if (!specialSelected && !baseSelected && !drinkOnlySelected) {
+                    showMessage('Para montar uma batata, por favor, escolha um tamanho.');
+                    return;
+                }
+                if (baseSelected && !fillingSelected) {
+                    showMessage('Por favor, escolha um recheio para a sua batata.');
+                    return;
+                }
+                if (specialSelected && baseSelected) {
+                     showMessage('O Sabor Especial não pode ser combinado com um tamanho de batata. Adicione como um item separado.');
+                     return;
+                }
+
+                let itemPrice = 0;
+                let itemDetails = [];
+                let mainItemName = '';
+
+                selectedInputs.forEach(input => {
+                    const price = parseFloat(input.dataset.price || '0');
+                    itemPrice += price;
+                    const category = input.name;
+                    if (category === 'bases' || category === 'special' || (category === 'drinks' && selectedInputs.length === 1)) {
+                         mainItemName = input.dataset.name;
+                    } else if (category !== 'bases' && category !== 'special') {
+                        itemDetails.push(input.dataset.name);
+                    }
+                });
+                
+                if(drinkOnlySelected) mainItemName = itemDetails.join(', ');
+                else if (itemDetails.length > 0) mainItemName += ` com ${itemDetails.join(' e ')}`;
+
+                const cartItem = {
+                    id: Date.now(),
+                    name: mainItemName,
+                    price: itemPrice,
+                    details: Array.from(selectedInputs).map(i => i.dataset.name)
+                };
+
+                cart.push(cartItem);
+                renderCart();
+                clearSelections();
+            }
+            
+            function clearSelections() {
+                 const selectedInputs = document.querySelectorAll('#menu-container input:checked');
+                 selectedInputs.forEach(input => input.checked = false);
+                 toggleFillingsState(); // Reavalia o estado dos recheios
+            }
+
+            function renderCart() {
+                if (cart.length === 0) {
+                    cartSummary.innerHTML = '<p class="text-gray-400 text-center italic">Seu carrinho está vazio.</p>';
+                    checkoutSection.classList.add('hidden');
+                } else {
+                    cartSummary.innerHTML = '';
+                    cart.forEach(item => {
+                        const itemHtml = `
+                            <div class="bg-white/5 p-3 rounded-lg">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex-grow">
+                                        <p class="font-bold">${item.name}</p>
+                                        <p class="text-xs text-gray-300">${item.details.join(', ')}</p>
+                                    </div>
+                                    <div class="text-right ml-2">
+                                        <p class="font-semibold text-batatelis-yellow">R$ ${item.price.toFixed(2).replace('.',',')}</p>
+                                        <button data-id="${item.id}" class="remove-item-btn text-xs text-red-400 hover:text-red-300 transition">remover</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        cartSummary.innerHTML += itemHtml;
+                    });
+                    checkoutSection.classList.remove('hidden');
+                }
+
+                const grandTotal = cart.reduce((total, item) => total + item.price, 0);
+                totalPriceEl.textContent = `R$ ${grandTotal.toFixed(2).replace('.', ',')}`;
+            }
+            
+            function removeFromCart(itemId) {
+                cart = cart.filter(item => item.id !== parseInt(itemId));
+                renderCart();
+            }
+
+            function handleCheckboxLimit(e) {
+                const categoryKey = e.target.name;
+                if(menu[categoryKey] && menu[categoryKey].limit) {
+                    const checkedCheckboxes = document.querySelectorAll(`input[name="${categoryKey}"]:checked`);
+                    if (checkedCheckboxes.length > menu[categoryKey].limit) {
+                        e.target.checked = false;
+                        showMessage(`Você pode escolher no máximo ${menu[categoryKey].limit} recheio(s).`);
+                    }
+                }
+            }
+
+            // NOVA FUNÇÃO: Habilita ou desabilita os recheios
+            function toggleFillingsState() {
+                const specialSelected = document.querySelector('input[name="special"]:checked');
+                const fillingsInputs = document.querySelectorAll('input[name="fillings"]');
+                
+                fillingsInputs.forEach(input => {
+                    const label = input.closest('label');
+                    if (specialSelected) {
+                        input.checked = false;
+                        input.disabled = true;
+                        label.classList.add('opacity-50', 'cursor-not-allowed');
+                    } else {
+                        input.disabled = false;
+                        label.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                });
+            }
+
+            function showMessage(msg) {
+                messageBox.textContent = msg;
+                messageBox.classList.remove('hidden');
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                }, 3000);
+            }
+
+            function sendOrder() {
+                const name = document.getElementById('customer-name').value.trim();
+                const address = document.getElementById('customer-address').value.trim();
+                const reference = document.getElementById('customer-reference').value.trim();
+                const paymentMethod = document.querySelector('input[name="payment"]:checked');
+
+                if (cart.length === 0) {
+                    showMessage('Seu carrinho está vazio.'); return;
+                }
+                if (!name || !address) {
+                    showMessage('Por favor, preencha seu nome e endereço.'); return;
+                }
+                if (!paymentMethod) {
+                    showMessage('Por favor, escolha uma forma de pagamento.'); return;
+                }
+                
+                let grandTotal = 0;
+                let message = `Olá, Batatelis! 🥔✨\nNovo pedido pelo site!\n\n`;
+                message += `*CLIENTE:* ${name}\n`;
+                message += `*ENDEREÇO:* ${address}\n`;
+                if(reference) message += `*REFERÊNCIA:* ${reference}\n`;
+                message += `*PAGAMENTO:* ${paymentMethod.value}\n\n`;
+                message += `*ITENS DO PEDIDO:*\n`;
+                message += `-----------------------------------\n`;
+
+                cart.forEach((item, index) => {
+                    message += `*ITEM ${index + 1}:* ${item.name}\n`;
+                    message += `(Detalhes: ${item.details.join(', ')})\n`;
+                    message += `*Subtotal do item:* R$ ${item.price.toFixed(2).replace('.',',')}\n\n`;
+                    grandTotal += item.price;
+                });
+                
+                message += `-----------------------------------\n`;
+                message += `*TOTAL DO PEDIDO: R$ ${grandTotal.toFixed(2).replace('.', ',')}*\n`;
+                message += `_(Taxa de entrega a confirmar)_\n\n`;
+                message += `Aguardo a confirmação! 😊`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/${storePhoneNumber}?text=${encodedMessage}`, '_blank');
+            }
+
+            // --- INICIALIZAÇÃO ---
+            renderMenu();
+            toggleFillingsState(); // Checa o estado inicial dos recheios
+            
+            addToCartBtn.addEventListener('click', addToCart);
+            sendOrderBtn.addEventListener('click', sendOrder);
+
+            menuContainer.addEventListener('change', (e) => {
+                if (e.target.type === 'checkbox') {
+                    handleCheckboxLimit(e);
+                }
+                toggleFillingsState(); // Sempre checa o estado ao mudar qualquer opção
+            });
+            
+            cartSummary.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    removeFromCart(e.target.dataset.id);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
